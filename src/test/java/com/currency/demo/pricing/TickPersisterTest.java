@@ -40,7 +40,9 @@ class TickPersisterTest extends IntegrationTest {
     void storesEachEventOnceWithExactValues() {
         // A source name unique to this run isolates our rows in the shared test database.
         String source = "t9-" + UUID.randomUUID().toString().substring(0, 8);
-        Instant start = Instant.parse("2026-09-29T10:00:00.123456Z");
+        // Relative to now, not a fixed date: RetentionJob deletes ticks older than 30 days, so a fixed
+        // date turns this test flaky (and then red) once it is more than 30 days in the past.
+        Instant start = Instant.now().minus(Duration.ofHours(1)).truncatedTo(ChronoUnit.SECONDS).plusNanos(123_456_000);
         List<PriceTick> distinct = new ArrayList<>();
         for (int i = 0; i < 480; i++) {
             Instant t = start.plusMillis(250L * i);
