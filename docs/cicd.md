@@ -40,7 +40,7 @@ flowchart TD
 | `frontend` | `npm ci`、test、lint、build |
 | `manifests` | kustomize + kubeconform（含 CRD schema）、Argo CD Application 與 `components.tsv` 一致、`promtool` 告警規則測試、防降版與發布檢查腳本的測試、actionlint |
 | `secrets` | gitleaks 掃描整個歷史（只允許 `*.sealed.yaml` 的密文） |
-| `images` | backend / frontend 建置 linux/amd64 + linux/arm64，Trivy 掃描：報告上傳到 Security 分頁，**有修補版本的 CRITICAL 漏洞會讓 job 失敗**；只有 main（push 或手動執行）會推送到 GHCR |
+| `images` | backend / frontend 建置 linux/amd64 + linux/arm64，Trivy 掃描：報告上傳到 Security 分頁，**有修補版本的 CRITICAL 漏洞會讓 job 失敗**（已接受的例外寫在根目錄 `.trivyignore`，每筆都要有理由和 `exp:` 到期日）；只有 main（push 或手動執行）會推送到 GHCR |
 | `ci-ok` | 彙總：任何 job 失敗或取消就失敗，跳過的 job 視為通過 |
 
 安全設計：PR 上不使用任何 secret（Dependabot 的 PR 也跑完整 CI）；所有第三方 action 都用 commit SHA 固定版本；workflow 預設沒有任何權限，每個 job 只要求需要的權限。
