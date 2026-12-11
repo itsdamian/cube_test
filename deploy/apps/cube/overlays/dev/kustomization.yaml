@@ -18,11 +18,11 @@ patches:
     kind: HorizontalPodAutoscaler
     name: backend-api
 images:
-- digest: sha256:21c671d1d26106bba93d7713b355de1a14afe984fcff45f3784575435e6322d2
+- digest: sha256:7366d63c7f759e160cf0a450f3f82ed41ae876aaa08c4b765835c70541763841
   name: ghcr.io/itsdamian/cube-backend
   newName: ghcr.io/itsdamian/cube-backend
-  newTag: sha-433598f
-- digest: sha256:d591f9a3c87b11ca7c52b664fd751a4da81078c340b1c6e15ad83fa20fa2c786
+  newTag: sha-8ead69d
+- digest: sha256:2030762ade036295aac35cf5e562af6d702802f8e4931c85a5f78f3382ec43de
   name: ghcr.io/itsdamian/cube-frontend
   newName: ghcr.io/itsdamian/cube-frontend
-  newTag: sha-433598f
+  newTag: sha-8ead69d
