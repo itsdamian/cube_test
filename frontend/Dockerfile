@@ -17,6 +17,11 @@ RUN npm run build
 
 # Unprivileged nginx (runs as uid 101, listens on 8080) - fits Kubernetes' non-root policies.
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine
+# The base image still ships brotli-libs 1.2.0-r1 (CVE-2026-111497, CRITICAL); Alpine has 1.2.1-r0.
+# Drop this (and go back to a plain base image) once the nginx base image is rebuilt with it.
+USER root
+RUN apk upgrade --no-cache brotli-libs
+USER 101
 # Rendered at startup by the image's entrypoint (envsubst on /etc/nginx/templates/*.template).
 ENV BACKEND_URL=http://backend:8080
 COPY frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
